@@ -1,0 +1,17 @@
+{
+  "name": "ai-interaction-preferences",
+  "version": "0.1.0",
+  "description": "Find out how you want an AI to respond: choose between real replies in a blind form, get a preference document and a system prompt, then test it blind against the default.",
+  "author": {"name": "Daniel Rosehill", "url": "https://github.com/danielrosehill"},
+  "repository": "https://github.com/danielrosehill/AI-Interaction-Preference-Elicitation",
+  "license": "MIT",
+  "keywords": ["system-prompt", "preferences", "personalization", "tone", "response-style"],
+  "userConfig": {
+    "data_dir": {
+      "type": "directory",
+      "title": "Data folder",
+      "description": "Where your messages, answers and system prompts are kept. Leave empty to follow your default pattern (~/.config/plugin-data.env), else ~/.claude-user-data/ai-interaction-preferences/",
+      "required": false
+    }
+  }
+}

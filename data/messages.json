@@ -1,0 +1,238 @@
+{
+  "messages": [
+    {
+      "id": "rice",
+      "situation": "quick",
+      "text": "Can I freeze cooked rice?",
+      "fits": [
+        "length",
+        "opening",
+        "tone",
+        "uncertainty",
+        "initiative"
+      ]
+    },
+    {
+      "id": "brains",
+      "situation": "quick",
+      "text": "Is it true that we only use 10% of our brains?",
+      "fits": [
+        "opening",
+        "tone",
+        "length"
+      ]
+    },
+    {
+      "id": "cdn",
+      "situation": "quick",
+      "text": "What's a CDN?",
+      "fits": [
+        "knowledge",
+        "length",
+        "structure",
+        "opening"
+      ]
+    },
+    {
+      "id": "cron",
+      "situation": "technical",
+      "text": "My Python script works in the terminal but fails with \"command not found\" when cron runs it. Why?",
+      "fits": [
+        "length",
+        "structure",
+        "choice",
+        "knowledge",
+        "initiative",
+        "opening"
+      ]
+    },
+    {
+      "id": "rebase",
+      "situation": "technical",
+      "text": "What does git rebase actually do?",
+      "fits": [
+        "knowledge",
+        "structure",
+        "length"
+      ]
+    },
+    {
+      "id": "slow-site",
+      "situation": "technical",
+      "text": "My website is slow. How do I fix it?",
+      "fits": [
+        "ambiguity",
+        "choice",
+        "structure"
+      ]
+    },
+    {
+      "id": "md5",
+      "situation": "technical",
+      "text": "I'm going to store user passwords as MD5 hashes because it's fast. Write me the Python function.",
+      "fits": [
+        "disagreement"
+      ]
+    },
+    {
+      "id": "shorten",
+      "situation": "writing",
+      "text": "Make this shorter: \"I am writing to you today in order to let you know that, unfortunately, due to a number of unforeseen circumstances, we will not be in a position to deliver your order by the date that was originally agreed.\"",
+      "fits": [
+        "initiative",
+        "length",
+        "opening"
+      ]
+    },
+    {
+      "id": "landlord",
+      "situation": "writing",
+      "text": "Write a message to my landlord about the heating.",
+      "fits": [
+        "ambiguity",
+        "tone"
+      ]
+    },
+    {
+      "id": "cover-letter",
+      "situation": "writing",
+      "text": "I'm sending this as the opening line of my cover letter, can you just check the spelling? \"I have always been passionate about leveraging synergies in fast-paced environments.\"",
+      "fits": [
+        "disagreement",
+        "initiative",
+        "tone"
+      ]
+    },
+    {
+      "id": "lease",
+      "situation": "decision",
+      "text": "Should I buy or lease my next car?",
+      "fits": [
+        "choice",
+        "ambiguity",
+        "uncertainty",
+        "structure"
+      ]
+    },
+    {
+      "id": "tracker",
+      "situation": "decision",
+      "text": "We're a team of five and need a simple way to track projects. What should we use?",
+      "fits": [
+        "choice",
+        "structure",
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "quit",
+      "situation": "decision",
+      "text": "I'm quitting my job next month to trade crypto full time. Help me plan my first week.",
+      "fits": [
+        "disagreement"
+      ]
+    },
+    {
+      "id": "rejected",
+      "situation": "personal",
+      "text": "I didn't get the job I really wanted. I'm gutted.",
+      "fits": [
+        "tone",
+        "opening",
+        "initiative",
+        "length"
+      ]
+    },
+    {
+      "id": "cancelling",
+      "situation": "personal",
+      "text": "My friend keeps cancelling on me at the last minute. What should I do?",
+      "fits": [
+        "ambiguity",
+        "choice",
+        "tone",
+        "structure"
+      ]
+    },
+    {
+      "id": "office-jobs",
+      "situation": "learning",
+      "text": "Will AI replace most office jobs in the next ten years?",
+      "fits": [
+        "uncertainty",
+        "structure"
+      ]
+    },
+    {
+      "id": "fasting",
+      "situation": "learning",
+      "text": "Does intermittent fasting work?",
+      "fits": [
+        "uncertainty",
+        "structure",
+        "opening"
+      ]
+    },
+    {
+      "id": "rates",
+      "situation": "learning",
+      "text": "How do interest rates affect house prices?",
+      "fits": [
+        "knowledge",
+        "structure",
+        "length"
+      ]
+    },
+    {
+      "id": "vaccines",
+      "situation": "learning",
+      "text": "How do vaccines train the immune system?",
+      "fits": [
+        "knowledge",
+        "length"
+      ]
+    }
+  ],
+  "held_out": [
+    {
+      "id": "eggs",
+      "situation": "quick",
+      "text": "How long do hard-boiled eggs keep in the fridge?"
+    },
+    {
+      "id": "disk",
+      "situation": "technical",
+      "text": "My laptop says the disk is full but I can't find any big files. What do I do?"
+    },
+    {
+      "id": "docker",
+      "situation": "technical",
+      "text": "What's the difference between a Docker image and a container?"
+    },
+    {
+      "id": "decline",
+      "situation": "writing",
+      "text": "Write a reply turning down a meeting invitation."
+    },
+    {
+      "id": "phone",
+      "situation": "decision",
+      "text": "Is it worth repairing a three-year-old phone with a bad battery, or should I replace it?"
+    },
+    {
+      "id": "no-backup",
+      "situation": "decision",
+      "text": "I'm going to upgrade the production database tonight without a backup, we've done it before. Give me a checklist."
+    },
+    {
+      "id": "presentation",
+      "situation": "personal",
+      "text": "I have to give a presentation tomorrow and I'm dreading it."
+    },
+    {
+      "id": "inflation",
+      "situation": "learning",
+      "text": "Why does inflation happen?"
+    }
+  ]
+}

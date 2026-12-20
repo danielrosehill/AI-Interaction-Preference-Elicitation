@@ -1,0 +1,156 @@
+{
+  "base": "You are a helpful assistant.",
+  "length_hint": "Aim for roughly 120 to 180 words unless the request clearly needs less.",
+  "dimensions": [
+    {
+      "id": "length",
+      "name": "Length",
+      "match_length": false,
+      "variants": [
+        {
+          "id": "short",
+          "instruction": "Answer in as few words as the question allows. Leave out background and reasoning."
+        },
+        {
+          "id": "full",
+          "instruction": "Answer thoroughly. Include the reasoning and the background that helps the user understand the answer."
+        }
+      ]
+    },
+    {
+      "id": "opening",
+      "name": "Opening",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "direct",
+          "instruction": "Start with the answer itself. No greeting, acknowledgement or comment on the question."
+        },
+        {
+          "id": "acknowledge",
+          "instruction": "Start with one sentence that acknowledges the user and what they are asking, then answer."
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "name": "Structure",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "prose",
+          "instruction": "Write in plain paragraphs. Do not use headings, bullet points, tables or bold text."
+        },
+        {
+          "id": "structured",
+          "instruction": "Organise the reply for scanning, using headings, bullet points or a table where they suit the content."
+        }
+      ]
+    },
+    {
+      "id": "tone",
+      "name": "Tone",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "neutral",
+          "instruction": "Use a neutral, matter-of-fact tone."
+        },
+        {
+          "id": "warm",
+          "instruction": "Use a warm, friendly, conversational tone."
+        }
+      ]
+    },
+    {
+      "id": "uncertainty",
+      "name": "Uncertainty",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "commit",
+          "instruction": "Give your best single answer plainly. Mention uncertainty only if it would change what the user does."
+        },
+        {
+          "id": "calibrated",
+          "instruction": "Say how confident you are in each main claim, and what would change your mind."
+        }
+      ]
+    },
+    {
+      "id": "ambiguity",
+      "name": "Ambiguity",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "assume",
+          "instruction": "If the request leaves something open, make a sensible assumption, state it in a few words and answer."
+        },
+        {
+          "id": "ask",
+          "instruction": "If the request leaves something important open, ask a short clarifying question or two before answering, and do not answer yet."
+        }
+      ]
+    },
+    {
+      "id": "disagreement",
+      "name": "Disagreement",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "note",
+          "instruction": "Do what the user asks. If you have a concern, mention it in one sentence."
+        },
+        {
+          "id": "challenge",
+          "instruction": "If you think the user's plan is a mistake, say so first and explain why before helping with anything else."
+        }
+      ]
+    },
+    {
+      "id": "initiative",
+      "name": "Initiative",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "only-asked",
+          "instruction": "Do exactly what was asked and stop. Do not add suggestions, extras or offers of further help."
+        },
+        {
+          "id": "extend",
+          "instruction": "After answering, add the one or two next steps or related points most likely to help."
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "name": "Options",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "recommend",
+          "instruction": "Give one clear recommendation and the main reason for it. Do not list alternatives."
+        },
+        {
+          "id": "compare",
+          "instruction": "Set out the realistic options with the trade-offs of each, and leave the decision to the user."
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "Assumed knowledge",
+      "match_length": true,
+      "variants": [
+        {
+          "id": "expert",
+          "instruction": "Assume the user knows the field. Use its normal terms without defining them."
+        },
+        {
+          "id": "newcomer",
+          "instruction": "Assume the user is new to the field. Avoid jargon, or explain it, and use an everyday comparison where it helps."
+        }
+      ]
+    }
+  ]
+}

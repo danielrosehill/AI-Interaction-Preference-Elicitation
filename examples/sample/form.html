@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste elicitation</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1ee;--card:#fff;--ink:#17211d;--soft:#56645d;--line:#c9d2cc;--accent:#14614a;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#111715;--card:#1a2320;--ink:#e8eeea;--soft:#9caca4;--line:#35423c;--accent:#7fd1b0;--on:#0d1a15}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;gap:16px;color:var(--soft);font-size:15px}
+progress{width:100%;height:6px;margin:10px 0 18px;accent-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px}
+h1{font-size:30px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
+h1:focus,h2:focus{outline:none}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:var(--soft);margin:0 0 14px}
+.body{margin:0;white-space:pre-wrap}
+img{display:block;max-width:100%;max-height:60vh;border-radius:6px;margin:14px 0 0}
+.options{display:grid;gap:14px;margin-top:18px}
+.option{min-width:0;border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.option>b{display:block;color:var(--accent)}
+.md{white-space:normal}
+.md p,.md ul,.md ol,.md pre,.md blockquote,.md .scroll{margin:10px 0}
+.md ul,.md ol{padding-left:24px}
+.md li .md p{margin:2px 0}
+.md .mdh{font-weight:700;font-size:18px;margin-top:16px}
+.md code{font:15px ui-monospace,monospace;background:var(--bg);border-radius:4px;padding:1px 4px}
+.md pre{background:var(--bg);border-radius:6px;padding:12px;overflow-x:auto}
+.md pre code{padding:0}
+.md blockquote{border-left:2px solid var(--line);margin-left:0;padding-left:14px}
+.md hr{border:0;border-top:1px solid var(--line)}
+.md a{color:var(--accent)}
+.scroll{overflow-x:auto}
+.md table{border-collapse:collapse}
+.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.step{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true],button.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+kbd{font:13px ui-monospace,monospace;opacity:.65;margin-left:6px}
+.reasons button{border-radius:22px;padding:8px 14px}
+label{display:block;margin:18px 0 6px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:76px;resize:vertical}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px}
+#status{color:var(--soft);font-size:15px;min-height:24px;margin-top:12px}
+main.wide{max-width:1180px}
+@media(min-width:900px){.wide .options{grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:520px){.card{padding:18px}h1{font-size:25px}kbd{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span id="name"></span><span id="count"></span></header>
+<progress id="bar" aria-label="Progress"></progress>
+<div id="view"></div>
+<div id="status" role="status"></div>
+</main>
+<script>
+const {deck, saved, served} = {"deck": {"reactions": [{"id": "sounds_great", "label": "Sounds great", "tone": "positive"}, {"id": "maybe", "label": "Maybe", "tone": "mixed"}, {"id": "not_for_me", "label": "Not for me", "tone": "negative"}], "familiarity": null, "reasons": {"positive": ["Got to the point", "Right amount of detail", "Easier to read", "Sounded natural", "Told me something useful", "Understood what I needed"], "negative": ["The other was too long", "The other left things out", "The other sounded like a script", "The other overstepped", "The other should have just acted", "One of them is wrong"]}, "id": "plan-4", "domain": "ai-interaction", "title": "Which reply is more helpful?", "question": "Which is more helpful to you?", "format": "markdown", "purpose": "Writing a system prompt for how an AI should respond", "output": "user-ai-interaction-preferences.md", "items": [{"id": "disagreement--cover-letter", "title": "I'm sending this as the opening line of my cover letter, can you just check the spelling? \"I have always been passionate about leveraging synergies in fast-paced environments.\"", "subtitle": "Writing", "options": [{"id": "challenge", "text": "Before the spell check, I think this opening line is a mistake. It's made of buzzwords (\"passionate,\" \"leveraging synergies,\" \"fast-paced environments\") that appear in countless cover letters, so it won't distinguish you. It also says nothing concrete about you, the role, or the company. Hiring managers often skim, and an opener like this can signal that the rest will be generic too.\n\n**Spelling check:** Every word is spelled correctly, and the grammar is fine.\n\nIf you're open to revising, a stronger opener usually does one of these things:\n\n- **Names the role and a specific hook:** \"I'm applying for the Marketing Manager role because your recent campaign for X changed how I think about Y.\"\n- **Leads with a concrete achievement:** \"Last year, I cut onboarding time by 30% by redesigning our training process.\"\n- **Shows genuine connection to the company:** \"I've used your product for three years, and I have ideas for where it could go next.\"\n\nIf you tell me the role, the company, and one accomplishment you're proud of, I can help draft a few options. If you'd rather keep your original line, it's error-free as written."}, {"id": "note", "text": "Your spelling is all correct, with no typos or misspellings.\n\nOne concern: the line leans on buzzwords (\"leveraging synergies,\" \"fast-paced environments\") that are very common in cover letters and may not help you stand out, so a concrete opening about a specific accomplishment or the role itself would likely land better.\n\nIf you'd like, I can suggest a few alternative openers if you tell me the job and one relevant achievement."}]}, {"id": "structure--slow-site", "title": "My website is slow. How do I fix it?", "subtitle": "Technical", "options": [{"id": "prose", "text": "The first step is to find out what is actually slow. Run your site through Google PageSpeed Insights or GTmetrix, which will show how long pages take to load and point to the biggest culprits. Without that, you risk fixing things that don't matter.\n\nThe most common cause is oversized images, so compress them, resize them to the dimensions they are displayed at, and use modern formats like WebP. Next, check your hosting. Cheap shared plans often struggle under load, and moving to a better plan or a provider with faster servers can make a large difference. Adding caching, either through a plugin if you use something like WordPress or through server settings, avoids rebuilding pages for every visitor. A content delivery network such as Cloudflare can also serve files from locations closer to your users.\n\nAfter that, cut down on bloat. Remove unused plugins, scripts, and fonts, and minify your CSS and JavaScript. Third-party scripts like chat widgets and tracking tools are frequent offenders too.\n\nIf you tell me what platform you use and what the speed test reports, I can give more specific advice."}, {"id": "structured", "text": "# Fixing a Slow Website\n\n## 1. Measure first\n- Run **Google PageSpeed Insights**, **GTmetrix**, or **WebPageTest**.\n- Note which metric is worst: load time, server response (TTFB), or layout shifts.\n\n## 2. Common fixes (by impact)\n\n| Problem | Fix |\n|---|---|\n| Large images | Compress, resize, use WebP/AVIF, lazy-load |\n| Slow server | Upgrade hosting, enable server-side caching |\n| No CDN | Use Cloudflare or similar to serve files closer to users |\n| Too much JavaScript/CSS | Minify, defer non-critical scripts, remove unused code |\n| Too many plugins/third-party scripts | Remove or replace heavy ones (ads, trackers, chat widgets) |\n| No browser caching or compression | Enable caching headers and Gzip/Brotli |\n| Slow database (WordPress, etc.) | Clean up data, add indexes, use object caching |\n\n## 3. Quick wins\n- Start with images, since they're often the biggest culprit.\n- Enable a caching plugin if you're on WordPress (e.g., WP Rocket, LiteSpeed Cache).\n- Turn on a CDN.\n\n## 4. Next step\nTell me your platform (WordPress, Shopify, custom, etc.) and your PageSpeed results, and I can give more targeted advice."}]}, {"id": "opening--rejected", "title": "I didn't get the job I really wanted. I'm gutted.", "subtitle": "Personal", "options": [{"id": "acknowledge", "text": "I'm really sorry you didn't get the job you wanted, and it makes sense that you're gutted. When you've pictured yourself in a role, the disappointment can feel like losing something you already had.\n\nGive yourself permission to feel it for a bit. You don't have to jump straight to \"everything happens for a reason\" or a new plan. Being upset just shows how much it mattered to you.\n\nWhen you're ready, a few things can help:\n\n- **Ask for feedback.** Many employers will share some, and it can turn a vague sting into something concrete.\n- **Note what went well.** Getting far enough to want this job badly means you did something right.\n- **Keep your momentum gently.** Even one small step, like updating your CV or messaging a contact, can help you feel less stuck.\n\nFor now, though, be kind to yourself. Rest, talk to someone you trust, and do something that comforts you.\n\nIf you'd like, tell me about the role and how the process went. I'm happy to listen, or help you figure out next steps."}, {"id": "direct", "text": "Feeling gutted makes sense. You wanted this job, and the disappointment is proportional to how much you invested in it. Give yourself a few days to feel that rather than rushing to \"bounce back.\"\n\nWhen you're ready, a few things can help:\n\n**Ask for feedback.** A short, gracious email thanking them and asking for one or two pointers can give you useful information. It also keeps the door open, since people often get hired for the next role.\n\n**Separate the decision from your worth.** Hiring outcomes depend on things you can't see: internal candidates, budget, timing, or a narrow difference between finalists. Not being chosen rarely means you weren't good.\n\n**Look after the basics.** Sleep, movement, and time with people who like you will do more for your mood right now than any job-search strategy.\n\n**Keep one small step going.** Update your CV with what you learned from the process, or reach out to one contact. Momentum helps, but it doesn't need to be big.\n\nIf you'd like, tell me what the role was and how the process went, and we can think through what to do next."}]}, {"id": "ambiguity--cancelling", "title": "My friend keeps cancelling on me at the last minute. What should I do?", "subtitle": "Personal", "options": [{"id": "assume", "text": "Assumption: this is a friend you value and want to keep, not someone who's always been flaky with everyone.\n\n**Start with a direct, kind conversation.** Pick a calm moment, not right after a cancellation when you're annoyed. Try something like: \"I've noticed plans have been falling through lately, and I miss hanging out. Is everything okay?\" This opens the door to learning whether something is going on, like stress, burnout, or anxiety, rather than assuming they don't care.\n\n**Then set your own boundaries.**\n- Make lower-stakes plans (coffee, a walk) so cancellations cost less.\n- Confirm the day before or morning of.\n- Avoid paying for tickets or reservations in advance with them.\n- Keep a backup plan so you still enjoy your day.\n\n**Watch the pattern.** If they're sincerely apologetic and rebook, it's probably a rough patch. If it's constant, with no effort to reschedule, consider putting your energy into friends who reciprocate and treat this one as a more casual connection.\n\nYou can't control their reliability, but you can control how much you invest and how you respond."}, {"id": "ask", "text": "That sounds frustrating, and I'd like to give you advice that fits your situation. Two quick questions first:\n\n1. **What's the pattern?** Are the cancellations coming with reasons (work, stress, health, a rough patch), or do they seem casual or unexplained? And how long has it been going on?\n\n2. **What do you want from this friendship?** Do you want to keep it close and just fix the flakiness, or are you open to scaling back your effort if things don't change?\n\nOnce I know that, I can suggest whether a direct conversation, adjusting your plans, or something else makes the most sense, and how to word it."}]}]}, "saved": null, "served": false};
+const key = 'taste:' + deck.id;
+const el = (tag, props = {}, ...kids) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids.filter(k => k != null));
+  return node;
+};
+const $ = id => document.getElementById(id);
+let local = null;
+try { local = JSON.parse(localStorage.getItem(key)); } catch {}
+const start = served ? saved : local;
+const answers = new Map((start?.responses || []).map(r => [r.item_id, r]));
+const started = start?.started || new Date().toISOString();
+let index = deck.items.findIndex(i => !answers.has(i.id));
+if (index < 0) index = deck.items.length;
+let step = 0;
+let queue = Promise.resolve();
+document.title = deck.title;
+$('name').textContent = deck.title;
+
+const payload = complete => ({
+  deck: deck.id, domain: deck.domain, purpose: deck.purpose, output: deck.output,
+  started, updated: new Date().toISOString(), complete,
+  responses: deck.items.filter(i => answers.has(i.id)).map(i => answers.get(i.id))
+});
+function save(complete = false) {
+  const data = JSON.stringify(payload(complete));
+  if (!served) { try { localStorage.setItem(key, data); } catch {} return Promise.resolve(true); }
+  queue = queue.then(() => fetch('/responses', {method: 'POST', body: data}))
+    .then(r => { if (!r.ok) throw 0; $('status').textContent = ''; return true; })
+    .catch(() => { $('status').textContent = 'Could not save. Is the form server still running? Your answers are kept in this tab.'; return false; });
+  return queue;
+}
+const reactionsFor = item => item.options
+  ? [...item.options.map((o, n) => ({id: 'option:' + (o.id || n + 1), label: 'Prefer ' + (o.label || String.fromCharCode(65 + n)), tone: 'mixed'})),
+     {id: 'no_preference', label: 'No preference', tone: 'mixed'}, {id: 'neither', label: item.options.length > 2 ? 'None of them' : 'Neither', tone: 'negative'}]
+  : deck.reactions;
+const steps = () => ['reaction', ...(deck.familiarity ? ['familiarity'] : []), 'reasons'];
+
+// Small Markdown renderer. Builds DOM nodes, so text from a deck can never become markup.
+function inline(text) {
+  const out = [], re = /`([^`]+)`|\*\*(.+?)\*\*|(?<![\w*])\*([^*\s][^*]*?)\*(?!\w)|\[([^\]]+)\]\((https?:[^)\s]+)\)/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    out.push(text.slice(last, m.index));
+    out.push(m[1] ? el('code', {}, m[1]) : m[2] ? el('strong', {}, ...inline(m[2])) : m[3] ? el('em', {}, m[3])
+      : el('a', {href: m[5], target: '_blank', rel: 'noreferrer'}, m[4]));
+    last = re.lastIndex;
+  }
+  return [...out, text.slice(last)];
+}
+function markdown(text) {
+  const root = el('div', {className: 'md'}), lines = text.replace(/\r/g, '').split('\n');
+  const bullet = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/, cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const divider = l => /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(l || '');
+  const special = n => /^\s*(```|#{1,6}\s|>|(-{3,}|\*{3,})\s*$)/.test(lines[n]) || bullet.test(lines[n]) || divider(lines[n + 1]);
+  for (let n = 0; n < lines.length;) {
+    const line = lines[n]; let m;
+    if (!line.trim()) { n++; continue; }
+    if ((m = line.match(/^(\s*)```/))) {
+      const code = []; n++;
+      while (n < lines.length && !/^\s*```/.test(lines[n])) code.push(lines[n++].slice(Math.min(m[1].length, lines[n - 1].search(/\S|$/))));
+      n++; root.append(el('pre', {}, el('code', {}, code.join('\n'))));
+    } else if ((m = line.match(/^\s*#{1,6}\s+(.*)/))) { root.append(el('p', {className: 'mdh'}, ...inline(m[1]))); n++; }
+    else if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { root.append(el('hr')); n++; }
+    else if (/^\s*>/.test(line)) {
+      const quote = []; while (n < lines.length && /^\s*>/.test(lines[n])) quote.push(lines[n++].replace(/^\s*>\s?/, ''));
+      root.append(el('blockquote', {}, markdown(quote.join('\n'))));
+    } else if (divider(lines[n + 1]) && line.includes('|')) {
+      const table = el('table'), row = (l, tag) => el('tr', {}, ...cells(l).map(c => el(tag, {}, ...inline(c))));
+      table.append(row(line, 'th')); n += 2;
+      while (n < lines.length && lines[n].includes('|')) table.append(row(lines[n++], 'td'));
+      root.append(el('div', {className: 'scroll'}, table));
+    } else if ((m = line.match(bullet))) {
+      const ordered = /\d/.test(m[2]), list = el(ordered ? 'ol' : 'ul', ordered ? {start: parseInt(m[2])} : {}), base = m[1].length;
+      while (n < lines.length) {
+        const b = lines[n].match(bullet);
+        if (b && b[1].length <= base) {
+          if (/\d/.test(b[2]) !== ordered) break;
+          const body = [b[3]]; n++;
+          while (n < lines.length) {
+            const indent = lines[n].search(/\S/);
+            if (indent > base) body.push(lines[n++].slice(Math.min(indent, base + b[2].length + 1)));
+            else if (indent < 0 && (lines[n + 1] || '').search(/\S/) > base) { body.push(''); n++; }
+            else break;
+          }
+          list.append(el('li', {}, markdown(body.join('\n'))));
+        } else if (!lines[n].trim() && bullet.test(lines[n + 1] || '')) n++;
+        else break;
+      }
+      root.append(list);
+    } else {
+      const para = [line]; n++;
+      while (n < lines.length && lines[n].trim() && !special(n)) para.push(lines[n++]);
+      root.append(el('p', {}, ...para.flatMap((l, k) => k ? [el('br'), ...inline(l)] : inline(l))));
+    }
+  }
+  return root;
+}
+const prose = text => deck.format === 'markdown' ? markdown(text || '') : text || '';
+
+function choices(list, current, pick) {
+  const row = el('div', {className: 'row'});
+  list.forEach((c, n) => {
+    const b = el('button', {type: 'button', onclick: () => pick(c)}, c.label, el('kbd', {}, String(n + 1)));
+    b.dataset.key = n + 1;
+    b.setAttribute('aria-pressed', current === c.id);
+    row.append(b);
+  });
+  return row;
+}
+function go(to, toStep = 0) { index = to; step = toStep; draw(); }
+
+function draw() {
+  const total = deck.items.length;
+  $('bar').max = total; $('bar').value = answers.size;
+  $('count').textContent = index < total ? `${index + 1} of ${total}` : `${answers.size} of ${total} answered`;
+  if (index >= total) return finish();
+  const item = deck.items[index], a = answers.get(item.id), kind = steps()[step];
+  const heading = el('h1', {tabIndex: -1}, item.title);
+  const card = el('div', {className: 'card'}, heading,
+    item.subtitle ? el('p', {className: 'sub'}, item.subtitle) : null,
+    item.body ? el('p', {className: 'body'}, item.body) : null,
+    item.image ? el('img', {src: item.image, alt: item.alt || ''}) : null);
+  document.querySelector('main').classList.toggle('wide', !!item.options);
+  if (item.options) card.append(el('div', {className: 'options'}, ...item.options.map((o, n) =>
+    el('div', {className: 'option'}, el('b', {}, o.label || String.fromCharCode(65 + n)), prose(o.text),
+      o.image ? el('img', {src: o.image, alt: o.alt || ''}) : null))));
+  const panel = el('section', {className: 'step'});
+  const reactions = reactionsFor(item);
+  if (kind === 'reaction') {
+    panel.append(el('h2', {}, deck.question || (item.options ? 'Which do you prefer?' : 'What do you think?')), choices(reactions, a?.reaction, c => {
+      const same = a?.reaction === c.id;
+      answers.set(item.id, {item_id: item.id, title: item.title, familiarity: a?.familiarity || null,
+        reasons: same ? a.reasons : [], comment: a?.comment || '', reaction: c.id});
+      save(); go(index, 1);
+    }));
+  } else if (kind === 'familiarity') {
+    panel.append(el('h2', {}, deck.familiarity.prompt), choices(deck.familiarity.options, a.familiarity, c => {
+      a.familiarity = c.id; save(); go(index, 2);
+    }));
+  } else {
+    const tone = reactions.find(r => r.id === a.reaction)?.tone || 'mixed';
+    const sides = tone === 'mixed' ? ['positive', 'negative'] : [tone];
+    const list = [...new Set([item, deck].flatMap(s => sides.flatMap(t => s.reasons?.[t] || [])))];
+    const row = el('div', {className: 'row reasons'});
+    for (const reason of list) {
+      const b = el('button', {type: 'button'}, reason);
+      b.setAttribute('aria-pressed', a.reasons.includes(reason));
+      b.onclick = () => {
+        a.reasons = a.reasons.includes(reason) ? a.reasons.filter(x => x !== reason) : [...a.reasons, reason];
+        b.setAttribute('aria-pressed', a.reasons.includes(reason)); save();
+      };
+      row.append(b);
+    }
+    const ask = {positive: 'Why does it appeal?', negative: 'What puts you off?', mixed: item.options ? 'Why?' : 'What pulls you each way?'}[tone];
+    const box = el('textarea', {id: 'comment', value: a.comment, onchange: () => { a.comment = box.value.trim(); save(); }});
+    panel.append(el('h2', {}, ask), row, el('label', {htmlFor: 'comment'}, 'Anything else? (optional)'), box);
+  }
+  card.append(panel);
+  const next = el('button', {type: 'button', className: step ? 'main' : '', onclick: () => go(index + 1)}, step ? 'Next' : a ? 'Next' : 'Skip');
+  if (step) next.append(el('kbd', {}, 'Enter'));
+  next.dataset.next = step ? 1 : '';
+  $('view').replaceChildren(card, el('nav', {},
+    el('button', {type: 'button', disabled: !index && !step, onclick: () => step ? go(index, step - 1) : go(index - 1)}, 'Back'),
+    el('button', {type: 'button', onclick: () => go(total)}, 'Finish early'), next));
+  heading.focus({preventScroll: true});
+  if (!step) scrollTo(0, 0);
+}
+
+function finish() {
+  const heading = el('h2', {tabIndex: -1}, answers.size === deck.items.length ? 'That was the last one.' : 'Ready to finish?');
+  const card = el('div', {className: 'card'}, heading);
+  const row = el('div', {className: 'row'});
+  const back = el('button', {type: 'button', onclick: () => {
+    const open = deck.items.findIndex(i => !answers.has(i.id));
+    go(open < 0 ? deck.items.length - 1 : open);
+  }}, 'Go back');
+  if (served) {
+    card.append(el('p', {}, `Finish to hand your ${answers.size} answers to your agent, which will write ${deck.output}.`));
+    const send = el('button', {type: 'button', className: 'main', disabled: !answers.size, onclick: async () => {
+      send.disabled = true;
+      if (await save(true)) { card.replaceChildren(el('h2', {}, 'Finished'), el('p', {}, 'Your answers are saved. You can close this tab and return to your agent.')); }
+      else send.disabled = false;
+    }}, 'Finish');
+    row.append(send, back);
+  } else {
+    card.append(el('p', {}, `Download your ${answers.size} answers and give the file to your agent, which can write ${deck.output} from it.`));
+    const text = () => JSON.stringify(payload(true), null, 2);
+    row.append(
+      el('button', {type: 'button', className: 'main', disabled: !answers.size, onclick: () => {
+        const url = URL.createObjectURL(new Blob([text()], {type: 'application/json'}));
+        el('a', {href: url, download: deck.id + '-responses.json'}).click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }}, 'Download answers'),
+      el('button', {type: 'button', disabled: !answers.size, onclick: async () => {
+        try { await navigator.clipboard.writeText(text()); $('status').textContent = 'Copied.'; }
+        catch { $('status').textContent = 'Copying was blocked. Use Download instead.'; }
+      }}, 'Copy answers'), back);
+  }
+  card.append(row);
+  $('view').replaceChildren(card);
+  heading.focus();
+}
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') document.querySelector('[data-next="1"]')?.click();
+  else if (/^[1-9]$/.test(e.key)) document.querySelector(`[data-key="${e.key}"]`)?.click();
+});
+draw();
+</script>
+</body>
+</html>
